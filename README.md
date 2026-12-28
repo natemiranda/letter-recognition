@@ -1,10 +1,8 @@
-# Reading handwritten letters
+# Handwritten letter recognition
 
-A machine learning project that recognizes handwritten letters A to E from small images. It was a three-person project for a Business Analytics course at UT Arlington, Spring 2026.
+This project trains models to recognize handwritten letters A to E from small images. It was a three-person project for a Business Analytics class at UT Arlington, Spring 2026.
 
-## Result
-
-The best model, a random forest, was right about **93%** of the time.
+## Results
 
 | Model | Accuracy |
 | --- | --- |
@@ -13,17 +11,17 @@ The best model, a random forest, was right about **93%** of the time.
 | Logistic regression, compressed data | about 88% |
 | Decision tree, all pixels | about 87% |
 
-## What we learned
+- With only our group's 225 samples, the random forest got about 81%. With 2,582 samples from 11 groups, it got about 93%.
+- We tried describing each letter with four numbers, like total ink. That only got about 39%.
+- We compressed the 784 pixel values down to 100, and nearest neighbors still did as well as the random forest.
+- Most mistakes were between letters that look alike, such as B and D.
 
-- **More varied data beats a cleverer model.** The same random forest reached about 81% with one group's 225 samples and about 93% with 2,582 samples from 11 groups.
-- **Simple summaries were not enough.** Describing each letter with four numbers, such as total ink, gave only about 39%.
-- **Data can be compressed safely.** We cut 784 pixel values to 100 components and nearest neighbors still did as well as the best model.
-- **Mistakes make sense.** Letters with similar shapes, such as B and D, were confused most.
+## How we did it
 
-## How it was done
+We used [Orange](https://orangedatamining.com/), a visual data mining tool, and compared five models on three versions of the data with 10-fold cross-validation.
 
-[Orange](https://orangedatamining.com/), a visual data mining tool. We compared five models on three versions of the data with 10-fold cross-validation. The workflow is in [workflow.ows](workflow.ows). The handwriting samples are not included because they came from classmates, so the workflow needs a data file before it will run.
+The workflow is in [workflow.ows](workflow.ows). The handwriting samples came from classmates, so they aren't included, and the workflow won't run without a data file.
 
 ## My part
 
-I had a hand in every part of the project, mostly structure and coordination.
+I worked on every part of it, mostly structure and keeping the group coordinated.
